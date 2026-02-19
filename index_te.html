@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashtakoota Milan — Vedic Compatibility</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root {
+      --saffron: #e8760a;
+      --deep-red: #8b1a1a;
+      --gold: #d4a017;
+      --cream: #fdf6e3;
+      --ivory: #f9f0d6;
+      --maroon: #5c0a14;
+      --dark: #1a0a02;
+      --teal: #1a6b6b;
+      --lotus: #c45b8a;
+      --muted: #7a5c3a;
+      --border: rgba(212, 160, 23, 0.3);
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--dark)
+    }
+
+    body {
+      font-family: 'Raleway', sans-serif
+    }
+
+    .ppt {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      overflow: hidden
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      transform: translateX(60px);
+      overflow: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateX(0)
+    }
+
+    .slide.exit {
+      opacity: 0;
+      transform: translateX(-60px)
+    }
+
+    .nav {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(26, 10, 2, 0.92);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--gold);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0.3rem 0.6rem;
+      transition: color 0.2s, transform 0.2s;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 600;
+    }
+
+    .nav-btn:hover {
+      color: var(--saffron);
+      transform: scale(1.1)
+    }
+
+    .nav-btn:disabled {
+      color: #555;
+      cursor: not-allowed;
+      transform: none
+    }
+
+    .slide-counter {
+      color: var(--cream);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      min-width: 55px;
+      text-align: center;
+    }
+
+    .dot-nav {
+      display: flex;
+      gap: 5px;
+      align-items: center
+    }
+
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(212, 160, 23, 0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .dot.active {
+      background: var(--gold);
+      width: 16px;
+      border-radius: 3px
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--saffron), var(--gold));
+      transition: width 0.4s ease;
+      z-index: 999;
+    }
+
+    /* ===== COMMON SLIDE STYLES ===== */
+    .s-std {
+      background: var(--dark);
+      padding: 3rem 4.5rem;
+    }
+
+    .s-std .bg-pat {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 90% 10%, rgba(212, 160, 23, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 10% 90%, rgba(232, 118, 10, 0.05) 0%, transparent 40%);
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .slide-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 700;
+      color: rgba(212, 160, 23, 0.1);
+      line-height: 1;
+      position: absolute;
+      right: 0;
+      top: -1rem;
+    }
+
+    .slide-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    .slide-title em {
+      color: var(--saffron);
+      font-style: italic
+    }
+
+    .title-bar {
+      width: 4px;
+      height: 2rem;
+      background: linear-gradient(to bottom, var(--saffron), var(--gold));
+      border-radius: 2px;
+      flex-shrink: 0
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      position: relative;
+      z-index: 1;
+      align-items: start
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5rem;
+      position: relative;
+      z-index: 1
+    }
+
+    .para {
+      font-size: clamp(0.78rem, 1.3vw, 0.9rem);
+      line-height: 1.8;
+      color: rgba(253, 246, 227, 0.75);
+      margin-bottom: 0.9rem;
+    }
+
+    .para strong {
+      color: var(--gold);
+      font-weight: 700
+    }
+
+    .highlight-box {
+      background: rgba(212, 160, 23, 0.06);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--saffron);
+      padding: 1rem 1.2rem;
+      border-radius: 4px;
+      margin: 0.8rem 0;
+    }
+
+    .highlight-box p {
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: rgba(253, 246, 227, 0.8)
+    }
+
+    .info-card {
+      background: rgba(212, 160, 23, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem;
+    }
+
+    .info-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .info-card p {
+      font-size: 0.78rem;
+      line-height: 1.6;
+      color: rgba(253, 246, 227, 0.65)
+    }
+
+    .koota-overview-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .koota-overview-table thead th {
+      background: rgba(212, 160, 23, 0.15);
+      color: var(--gold);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.7rem 0.9rem;
+      text-align: left;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .koota-overview-table tbody tr:hover {
+      background: rgba(212, 160, 23, 0.06)
+    }
+
+    .koota-overview-table tbody td {
+      padding: 0.6rem 0.9rem;
+      font-size: 0.78rem;
+      color: rgba(253, 246, 227, 0.8);
+      border-bottom: 1px solid rgba(212, 160, 23, 0.1);
+      vertical-align: middle;
+    }
+
+    .koota-overview-table tbody td:first-child {
+      font-family: 'Playfair Display', serif;
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    .pts-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      background: var(--saffron);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .koota-num {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--saffron);
+      font-size: 0.9rem;
+    }
+
+    .koota-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .koota-badge {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--saffron), var(--deep-red));
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 20px rgba(232, 118, 10, 0.3);
+    }
+
+    .koota-badge-num {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1
+    }
+
+    .koota-badge-pts {
+      font-size: 0.55rem;
+      color: rgba(255, 255, 255, 0.7);
+      letter-spacing: 0.08em;
+      text-transform: uppercase
+    }
+
+    .koota-title-block h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 2.8vw, 2rem);
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    .koota-title-block h2 em {
+      color: var(--saffron);
+      font-style: italic
+    }
+
+    .koota-title-block p {
+      font-size: 0.72rem;
+      color: rgba(253, 246, 227, 0.5);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.76rem;
+    }
+
+    .data-table th {
+      background: rgba(92, 10, 20, 0.6);
+      color: var(--gold);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table td {
+      padding: 0.45rem 0.7rem;
+      color: rgba(253, 246, 227, 0.75);
+      border-bottom: 1px solid rgba(212, 160, 23, 0.08);
+      line-height: 1.5;
+    }
+
+    .data-table tr:hover td {
+      background: rgba(212, 160, 23, 0.04)
+    }
+
+    .cell-em {
+      color: var(--gold);
+      font-weight: 600
+    }
+
+    .cell-good {
+      color: #6dbf6d
+    }
+
+    .cell-bad {
+      color: #e06060
+    }
+
+    .cell-mid {
+      color: #e8b84b
+    }
+
+    .nakshatra-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 3px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nak-cell {
+      padding: 0.3rem;
+      text-align: center;
+      border: 1px solid rgba(212, 160, 23, 0.12);
+      border-radius: 3px;
+      font-size: 0.58rem;
+      color: rgba(253, 246, 227, 0.65);
+      cursor: default;
+    }
+
+    .nak-cell.adi {
+      background: rgba(232, 118, 10, 0.1);
+      border-color: rgba(232, 118, 10, 0.25);
+      color: #e8a060
+    }
+
+    .nak-cell.madhya {
+      background: rgba(212, 160, 23, 0.1);
+      border-color: rgba(212, 160, 23, 0.25);
+      color: var(--gold)
+    }
+
+    .nak-cell.antya {
+      background: rgba(100, 180, 100, 0.08);
+      border-color: rgba(100, 180, 100, 0.25);
+      color: #8fd88f
+    }
+
+    .nak-num {
+      font-size: 0.45rem;
+      opacity: 0.45;
+      display: block
+    }
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.8rem;
+      margin-bottom: 0.6rem
+    }
+
+    .score-range {
+      width: 75px;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      color: var(--cream);
+      flex-shrink: 0
+    }
+
+    .score-bar-mini {
+      flex: 1;
+      height: 6px;
+      border-radius: 3px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .calc-card {
+      background: rgba(26, 107, 107, 0.1);
+      border: 1px solid rgba(26, 107, 107, 0.3);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .calc-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      color: #4ac9c9;
+      margin-bottom: 0.7rem;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid rgba(26, 107, 107, 0.2);
+      font-size: 0.74rem;
+    }
+
+    .calc-row:last-child {
+      border-bottom: none
+    }
+
+    .calc-row .label {
+      color: rgba(253, 246, 227, 0.6);
+      flex: 1;
+      margin-right: 1rem
+    }
+
+    .calc-row .pts {
+      font-weight: 700;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      flex-shrink: 0
+    }
+
+    .calc-total {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.7rem 0 0;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--cream);
+      border-top: 2px solid var(--border);
+      margin-top: 0.4rem;
+    }
+
+    .calc-total .total-pts {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--saffron);
+    }
+
+    /* TITLE SLIDE */
+    .s1 {
+      background: radial-gradient(ellipse 80% 80% at 50% 50%, #2a0e02 0%, #0e0400 100%);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .s1-mandala {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.12
+    }
+
+    .s1-content {
+      position: relative;
+      z-index: 1;
+      max-width: 750px;
+      padding: 2rem
+    }
+
+    .title-devanagari {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: clamp(1.3rem, 3.5vw, 2.5rem);
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.8rem;
+      text-shadow: 0 0 30px rgba(212, 160, 23, 0.5);
+    }
+
+    .title-main {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6.5vw, 5rem);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.05;
+      margin-bottom: 0.8rem;
+    }
+
+    .title-main em {
+      color: var(--saffron);
+      font-style: italic
+    }
+
+    .title-sub {
+      font-size: clamp(0.8rem, 1.8vw, 1rem);
+      color: rgba(253, 246, 227, 0.55);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .gold-line {
+      width: 70px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 1.2rem auto
+    }
+
+    .title-tags {
+      display: flex;
+      gap: 0.8rem;
+      justify-content: center;
+      flex-wrap: wrap
+    }
+
+    .tag {
+      padding: 0.35rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* END SLIDE */
+    .s-end {
+      background: radial-gradient(ellipse 80% 80% at 50% 50%, #1a0808 0%, #050100 100%);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .lang-switch {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      z-index: 1000;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid rgba(212, 160, 23, 0.3);
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      background: rgba(10, 15, 30, 0.6);
+      backdrop-filter: blur(4px);
+      transition: all 0.3s ease;
+    }
+
+    .lang-switch:hover {
+      background: rgba(212, 160, 23, 0.15);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+
+<body>
+  <a href="./index.html" class="lang-switch">English</a>
+  <div class="ppt">
+    <div class="progress-bar" id="progress"></div>
+
+    <!-- SLIDE 1: TITLE -->
+    <div class="slide s1 active" id="slide-0">
+      <div class="s1-mandala">
+        <svg width="660" height="660" viewBox="0 0 660 660">
+          <g transform="translate(330,330)">
+            <circle r="300" fill="none" stroke="#d4a017" stroke-width="0.5" />
+            <circle r="260" fill="none" stroke="#d4a017" stroke-width="0.3" />
+            <circle r="220" fill="none" stroke="#e8760a" stroke-width="0.5" />
+            <circle r="180" fill="none" stroke="#d4a017" stroke-width="0.3" />
+            <circle r="140" fill="none" stroke="#d4a017" stroke-width="0.5" />
+            <circle r="100" fill="none" stroke="#e8760a" stroke-width="0.3" />
+            <circle r="60" fill="none" stroke="#d4a017" stroke-width="0.5" />
+            <ellipse cx="0" cy="-180" rx="18" ry="55" fill="rgba(212,160,23,0.35)" />
+            <ellipse cx="0" cy="-180" rx="18" ry="55" fill="rgba(212,160,23,0.35)" transform="rotate(45)" />
+            <ellipse cx="0" cy="-180" rx="18" ry="55" fill="rgba(212,160,23,0.35)" transform="rotate(90)" />
+            <ellipse cx="0" cy="-180" rx="18" ry="55" fill="rgba(212,160,23,0.35)" transform="rotate(135)" />
+            <ellipse cx="0" cy="-180" rx="18" ry="55" fill="rgba(212,160,23,0.35)" transform="rotate(180)" />
+            <ellipse cx="0" cy="-180" rx="18" ry="55" fill="rgba(212,160,23,0.35)" transform="rotate(225)" />
+            <ellipse cx="0" cy="-180" rx="18" ry="55" fill="rgba(212,160,23,0.35)" transform="rotate(270)" />
+            <ellipse cx="0" cy="-180" rx="18" ry="55" fill="rgba(212,160,23,0.35)" transform="rotate(315)" />
+            <line x1="0" y1="-300" x2="0" y2="300" stroke="#d4a017" stroke-width="0.3" />
+            <line x1="-300" y1="0" x2="300" y2="0" stroke="#d4a017" stroke-width="0.3" />
+            <line x1="-212" y1="-212" x2="212" y2="212" stroke="#d4a017" stroke-width="0.3" />
+            <line x1="212" y1="-212" x2="-212" y2="212" stroke="#d4a017" stroke-width="0.3" />
+            <circle r="10" fill="#e8760a" opacity="0.9" />
+          </g>
+        </svg>
+      </div>
+      <div class="s1-content">
+        <div class="title-devanagari">అష్టకూట మిలన్</div>
+        <h1 class="title-main">Ashtakoota<br><em>Milan</em></h1>
+        <p class="title-sub">వైవాహిక పొంతన కోసం<br>వేద విధానం</p>
+        <div class="gold-line"></div>
+        <div class="title-tags">
+          <span class="tag">8 కూటాలు</span>
+          <span class="tag">36 మొత్తం పాయింట్లు</span>
+          <span class="tag">వేద జ్యోతిషశాస్త్రం</span>
+          <span class="tag">రాశి ఆధారితం</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: WHAT IS ASHTAKOOTA -->
+    <div class="slide s-std" id="slide-1">
+      <div class="bg-pat"></div>
+      <div class="slide-header">
+        <div class="title-bar"></div>
+        <h1 class="slide-title">అష్టకూట మిలన్ <em>అంటే ఏమిటి?</em></h1>
+        <div class="slide-num">02</div>
+      </div>
+      <div class="two-col">
+        <div>
+          <p class="para"><strong>అష్టకూట మిలన్</strong> (గుణ మిలన్) అనేది వధూవరుల అనుకూలతను అంచనా వేయడానికి
+            <strong>చంద్ర రాశి</strong> మరియు <strong>జన్మ నక్షత్రం</strong> ఆధారిత పురాతన వేద విధానం.
+          </p>
+          <p class="para"><strong>"అష్ట"</strong> = ఎనిమిది &nbsp;·&nbsp; <strong>"కూట"</strong> = వర్గం. ఇవి దాంపత్య
+            జీవితంలోని <strong>ఎనిమిది విభిన్న అంశాలను</strong> సూచిస్తాయి.</p>
+          <div class="highlight-box">
+            <p>మొత్తం 8 కూటాల స్కోరు = <strong>36 గుణాలు</strong>. వివాహానికి కనీసం <strong>18 గుణాలు</strong> అవసరం.
+              <strong>27+</strong> ఉంటే అద్భుతం.
+            </p>
+          </div>
+          <p class="para">ఈ విధానం <strong>జన్మ నక్షత్రం</strong> మరియు <strong>జన్మ రాశి</strong> పై ఆధారపడి ఉంటుంది.
+            చంద్రుని స్థానమే దీనికి మూలం.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-top:1rem">
+            <div class="info-card">
+              <h4>మూలం</h4>
+              <p>పరాశర హోర శాస్త్రం వంటి ప్రాచీన గ్రంథాలలో వివరించబడింది.</p>
+            </div>
+            <div class="info-card">
+              <h4>ఆధారం</h4>
+              <p>నిరర్యన రాశిచక్రం (చంద్రుని స్థానం) పై ఆధారితం.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <svg width="100%" viewBox="0 0 380 360" style="max-height:320px">
+            <g transform="translate(190,180)">
+              <circle r="168" fill="rgba(212,160,23,0.03)" stroke="rgba(212,160,23,0.18)" stroke-width="1" />
+              <circle r="64" fill="rgba(92,10,20,0.7)" stroke="rgba(212,160,23,0.4)" stroke-width="1.5" />
+              <!-- 8 segments -->
+              <path d="M0,0 L0,-168 A168,168 0 0,1 118.8,-118.8 Z" fill="rgba(232,118,10,0.14)"
+                stroke="rgba(212,160,23,0.25)" stroke-width="1" />
+              <path d="M0,0 L118.8,-118.8 A168,168 0 0,1 168,0 Z" fill="rgba(212,160,23,0.11)"
+                stroke="rgba(212,160,23,0.25)" stroke-width="1" />
+              <path d="M0,0 L168,0 A168,168 0 0,1 118.8,118.8 Z" fill="rgba(196,91,138,0.11)"
+                stroke="rgba(212,160,23,0.25)" stroke-width="1" />
+              <path d="M0,0 L118.8,118.8 A168,168 0 0,1 0,168 Z" fill="rgba(26,107,107,0.11)"
+                stroke="rgba(212,160,23,0.25)" stroke-width="1" />
+              <path d="M0,0 L0,168 A168,168 0 0,1 -118.8,118.8 Z" fill="rgba(232,118,10,0.14)"
+                stroke="rgba(212,160,23,0.25)" stroke-width="1" />
+              <path d="M0,0 L-118.8,118.8 A168,168 0 0,1 -168,0 Z" fill="rgba(212,160,23,0.11)"
+                stroke="rgba(212,160,23,0.25)" stroke-width="1" />
+              <path d="M0,0 L-168,0 A168,168 0 0,1 -118.8,-118.8 Z" fill="rgba(139,26,26,0.14)"
+                stroke="rgba(212,160,23,0.25)" stroke-width="1" />
+              <path d="M0,0 L-118.8,-118.8 A168,168 0 0,1 0,-168 Z" fill="rgba(80,100,180,0.1)"
+                stroke="rgba(212,160,23,0.25)" stroke-width="1" />
+              <!-- Label text -->
+              <text x="0" y="-135" text-anchor="middle" fill="#e8a060" font-size="10.5" font-family="Raleway"
+                font-weight="700">వర్ణ · 1</text>
+              <text x="136" y="-88" text-anchor="middle" fill="#d4a017" font-size="10.5" font-family="Raleway"
+                font-weight="700">వశ్య · 2</text>
+              <text x="140" y="28" text-anchor="middle" fill="#c45b8a" font-size="10.5" font-family="Raleway"
+                font-weight="700">తారా · 3</text>
+              <text x="75" y="148" text-anchor="middle" fill="#4ac9c9" font-size="10.5" font-family="Raleway"
+                font-weight="700">యోని · 4</text>
+              <text x="-20" y="155" text-anchor="middle" fill="#e8a060" font-size="9.5" font-family="Raleway"
+                font-weight="700">గృహ మైత్రి</text>
+              <text x="-20" y="167" text-anchor="middle" fill="#e8a060" font-size="9.5" font-family="Raleway"
+                font-weight="700">5</text>
+              <text x="-142" y="75" text-anchor="middle" fill="#d4a017" font-size="10.5" font-family="Raleway"
+                font-weight="700">గణ · 6</text>
+              <text x="-138" y="-58" text-anchor="middle" fill="#e06060" font-size="10.5" font-family="Raleway"
+                font-weight="700">భకూట · 7</text>
+              <text x="-45" y="-140" text-anchor="middle" fill="#8fa8e8" font-size="10.5" font-family="Raleway"
+                font-weight="700">నాడి · 8</text>
+              <!-- Center -->
+              <text x="0" y="-6" text-anchor="middle" fill="#d4a017" font-size="13" font-family="Playfair Display"
+                font-style="italic">36</text>
+              <text x="0" y="10" text-anchor="middle" fill="rgba(253,246,227,0.4)" font-size="7.5"
+                font-family="Raleway">మొత్తం గుణాలు</text>
+
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: 8 KOOTAS OVERVIEW TABLE -->
+    <div class="slide s-std" id="slide-2">
+      <div class="bg-pat"></div>
+      <div class="slide-header">
+        <div class="title-bar"></div>
+        <h1 class="slide-title">ఎనిమిది కూటాలు — <em>అవలోకనం</em></h1>
+        <div class="slide-num">03</div>
+      </div>
+      <div style="position:relative;z-index:1">
+        <table class="koota-overview-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>కూట</th>
+              <th>సంస్కృతం</th>
+              <th>పాయింట్లు</th>
+              <th>పరీక్షించేది</th>
+              <th>ఆధారం</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="koota-num">I</span></td>
+              <td><strong>వర్ణ</strong></td>
+              <td style="color:var(--muted)">वर्ण</td>
+              <td><span class="pts-badge" style="background:#e8760a">1</span></td>
+              <td>ఆధ్యాత్మిక & సామాజిక స్థాయి</td>
+              <td>రాశి వర్ణ</td>
+            </tr>
+            <tr>
+              <td><span class="koota-num">II</span></td>
+              <td><strong>వశ్య</strong></td>
+              <td style="color:var(--muted)">वश्य</td>
+              <td><span class="pts-badge" style="background:#b8760a">2</span></td>
+              <td>వశీకరణ & ఆధిపత్యం</td>
+              <td>రాశి వర్గం</td>
+            </tr>
+            <tr>
+              <td><span class="koota-num">III</span></td>
+              <td><strong>తారా</strong></td>
+              <td style="color:var(--muted)">तारा</td>
+              <td><span class="pts-badge" style="background:#c45b8a">3</span></td>
+              <td>నక్షత్ర బలం</td>
+              <td>నక్షత్ర దూరం</td>
+            </tr>
+            <tr>
+              <td><span class="koota-num">IV</span></td>
+              <td><strong>యోని</strong></td>
+              <td style="color:var(--muted)">योनि</td>
+              <td><span class="pts-badge" style="background:#1a6b6b">4</span></td>
+              <td>శారీరక పొంతన</td>
+              <td>నక్షత్ర జంతువు</td>
+            </tr>
+            <tr>
+              <td><span class="koota-num">V</span></td>
+              <td><strong>గ్రహ మైత్రి</strong></td>
+              <td style="color:var(--muted)">ग्रह मैत्री</td>
+              <td><span class="pts-badge" style="background:#6b3a1a">5</span></td>
+              <td>మానసిక మైత్రి</td>
+              <td>రాశి అధిపతి</td>
+            </tr>
+            <tr>
+              <td><span class="koota-num">VI</span></td>
+              <td><strong>గణ</strong></td>
+              <td style="color:var(--muted)">गण</td>
+              <td><span class="pts-badge" style="background:#3a1a6b">6</span></td>
+              <td>స్వభావం</td>
+              <td>నక్షత్ర గణం</td>
+            </tr>
+            <tr>
+              <td><span class="koota-num">VII</span></td>
+              <td><strong>భకూట</strong></td>
+              <td style="color:var(--muted)">भकूट</td>
+              <td><span class="pts-badge" style="background:#8b1a1a">7</span></td>
+              <td>ప్రేమ, సంపద & ఆయుష్షు</td>
+              <td>రాశి స్థానం</td>
+            </tr>
+            <tr>
+              <td><span class="koota-num">VIII</span></td>
+              <td><strong>నాడి</strong></td>
+              <td style="color:var(--muted)">नाड़ी</td>
+              <td><span class="pts-badge" style="background:#1a4a6b">8</span></td>
+              <td>ఆరోగ్యం & వంశపారంపర్యం</td>
+              <td>నక్షత్ర నాడి</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="highlight-box" style="margin-top:1.2rem;display:flex;gap:2.5rem;align-items:center">
+          <div style="text-align:center;flex-shrink:0">
+            <div style="font-size:2.2rem;font-family:'Playfair Display',serif;color:var(--saffron);font-weight:700">36
+            </div>
+            <div style="font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase">మొత్తం
+              పాయింట్లు</div>
+          </div>
+          <div>
+            <p style="font-size:0.82rem;color:rgba(253,246,227,0.75)"><strong style="color:var(--gold)">నాడి
+                (8)</strong> మరియు <strong style="color:var(--gold)">భకూట (7)</strong> అత్యంత ముఖ్యమైనవి. వీటిలో సున్నా
+              వస్తే <em>"దోషం"</em> అంటారు. ఈ రెండూ కలిపి మొత్తం స్కోరులో <strong
+                style="color:var(--gold)">41.6%</strong> ఉంటాయి.</p>
+          </div>
+          <div style="text-align:center;flex-shrink:0">
+            <div style="font-size:2.2rem;font-family:'Playfair Display',serif;color:var(--gold);font-weight:700">18+
+            </div>
+            <div style="font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase">కనీస అర్హత
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: VARNA KOOTA -->
+    <div class="slide s-std" id="slide-3">
+      <div class="bg-pat"></div>
+      <div class="koota-header">
+        <div class="koota-badge">
+          <div class="koota-badge-num">I</div>
+          <div class="koota-badge-pts">1 Point</div>
+        </div>
+        <div class="koota-title-block">
+          <h2>వర్ణ కూట — <em>वर्ण</em></h2>
+          <p>ఆధ్యాత్మిక &amp; సామాజిక పొంతన</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <div>
+          <p class="para">వర్ణ వ్యక్తి యొక్క <strong>ఆధ్యాత్మిక మరియు సామాజిక స్థాయిని</strong> సూచిస్తుంది. 12 రాశులు
+            <strong>4 వర్ణాలుగా</strong> విభజించబడ్డాయి (అత్యున్నత నుండి).
+          </p>
+          <p class="para"><strong>నియమం:</strong> వరుడి వర్ణ వధువు వర్ణ కంటే సమానంగా లేదా ఎక్కువగా ఉండాలి. (అనుకూలమైతే
+            1, కాకపోతే 0).</p>
+          <div class="highlight-box">
+            <p><strong>మినహాయింపు:</strong> ఇద్దరిదీ ఒకే వర్ణ అయితే, రాశి ఏదైనా సరే 1 పూర్తి పాయింట్ వస్తుంది.</p>
+          </div>
+          <table class="data-table" style="margin-top:0.8rem">
+            <thead>
+              <tr>
+                <th>వర్ణ</th>
+                <th>రాశులు</th>
+                <th>స్థాయి</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cell-em">బ్రాహ్మణ</td>
+                <td>కర్కాటక, వృశ్చిక, మీన</td>
+                <td style="color:#d4a017">అత్యున్నత (1)</td>
+              </tr>
+              <tr>
+                <td class="cell-em">క్షత్రియ</td>
+                <td>మేష, సింహ, ధనుస్సు</td>
+                <td style="color:#e8a060">2వ</td>
+              </tr>
+              <tr>
+                <td class="cell-em">వైశ్య</td>
+                <td>వృషభ, కన్య, మకర</td>
+                <td style="color:#c45b8a">3వ</td>
+              </tr>
+              <tr>
+                <td class="cell-em">శూద్ర</td>
+                <td>మిథున, తుల, కుంభ</td>
+                <td style="color:var(--muted)">4వ</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="info-card" style="margin-top:0.8rem">
+            <h4>ఉదాహరణ</h4>
+            <p>వరుడు: సింహ (క్షత్రియ) | వధువు: వృషభ (వైశ్య). క్షత్రియ &gt; వైశ్య → <span class="cell-good">1 పాయింట్
+                ✓</span></p>
+            <p style="margin-top:0.4rem">వరుడు: మిథున (శూద్ర) | వధువు: మేష (క్షత్రియ). శూద్ర &lt; క్షత్రియ → <span
+                class="cell-bad">0 పాయింట్లు ✗</span></p>
+          </div>
+        </div>
+        <div>
+          <svg width="100%" viewBox="0 0 340 300" style="max-height:260px">
+            <!-- Pyramid -->
+            <polygon points="170,15 220,75 120,75" fill="rgba(212,160,23,0.25)" stroke="#d4a017" stroke-width="1" />
+            <polygon points="115,80 225,80 255,140 85,140" fill="rgba(232,118,10,0.18)" stroke="#e8760a"
+              stroke-width="1" />
+            <polygon points="80,145 258,145 285,205 55,205" fill="rgba(196,91,138,0.18)" stroke="#c45b8a"
+              stroke-width="1" />
+            <polygon points="50,210 288,210 318,270 22,270" fill="rgba(26,107,107,0.18)" stroke="#1a6b6b"
+              stroke-width="1" />
+            <!-- Text -->
+            <text x="170" y="50" text-anchor="middle" font-family="Playfair Display" font-size="12" fill="#d4a017"
+              font-weight="700">బ్రాహ్మణ</text>
+            <text x="170" y="64" text-anchor="middle" font-family="Raleway" font-size="9"
+              fill="rgba(253,246,227,0.55)">కర్కాటక · వృశ్చిక · మీన</text>
+            <text x="170" y="108" text-anchor="middle" font-family="Playfair Display" font-size="12" fill="#e8a060"
+              font-weight="700">క్షత్రియ</text>
+            <text x="170" y="122" text-anchor="middle" font-family="Raleway" font-size="9"
+              fill="rgba(253,246,227,0.55)">మేష · సింహ · ధనుస్సు</text>
+            <text x="170" y="170" text-anchor="middle" font-family="Playfair Display" font-size="12" fill="#c45b8a"
+              font-weight="700">వైశ్య</text>
+            <text x="170" y="184" text-anchor="middle" font-family="Raleway" font-size="9"
+              fill="rgba(253,246,227,0.55)">వృషభ · కన్య · మకర</text>
+            <text x="170" y="234" text-anchor="middle" font-family="Playfair Display" font-size="12" fill="#4ac9c9"
+              font-weight="700">శూద్ర</text>
+            <text x="170" y="248" text-anchor="middle" font-family="Raleway" font-size="9"
+              fill="rgba(253,246,227,0.55)">మిథున · తుల · కుంభ</text>
+            <!-- Arrow indicator -->
+            <line x1="320" y1="270" x2="320" y2="15" stroke="rgba(212,160,23,0.2)" stroke-width="1" />
+            <polygon points="320,12 316,22 324,22" fill="rgba(212,160,23,0.4)" />
+            <text x="328" y="145" transform="rotate(90,328,145)" text-anchor="middle" font-family="Raleway"
+              font-size="8" fill="var(--muted)">ఉన్నత →</text>
+          </svg>
+          <!-- Compatibility matrix -->
+          <p
+            style="font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin:0.8rem 0 0.5rem;position:relative;z-index:1">
+            త్వరిత పొంతన పట్టిక</p>
+          <table class="data-table" style="font-size:0.72rem">
+            <thead>
+              <tr>
+                <th>వరుడు ↓ / వధువు →</th>
+                <th>బ్రాహ్మణ</th>
+                <th>క్షత్రియ</th>
+                <th>వైశ్య</th>
+                <th>శూద్ర</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cell-em">బ్రాహ్మణ</td>
+                <td class="cell-good">1</td>
+                <td class="cell-good">1</td>
+                <td class="cell-good">1</td>
+                <td class="cell-good">1</td>
+              </tr>
+              <tr>
+                <td class="cell-em">క్షత్రియ</td>
+                <td class="cell-bad">0</td>
+                <td class="cell-good">1</td>
+                <td class="cell-good">1</td>
+                <td class="cell-good">1</td>
+              </tr>
+              <tr>
+                <td class="cell-em">వైశ్య</td>
+                <td class="cell-bad">0</td>
+                <td class="cell-bad">0</td>
+                <td class="cell-good">1</td>
+                <td class="cell-good">1</td>
+              </tr>
+              <tr>
+                <td class="cell-em">శూద్ర</td>
+                <td class="cell-bad">0</td>
+                <td class="cell-bad">0</td>
+                <td class="cell-bad">0</td>
+                <td class="cell-good">1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SLIDE 5: VASHYA & TARA -->
+      <div class="slide s-std" id="slide-4">
+        <div class="bg-pat"></div>
+        <div class="slide-header" style="margin-bottom:1.2rem">
+          <div class="title-bar"></div>
+          <h1 class="slide-title">వశ్య <em>&amp;</em> తారా కూట</h1>
+          <div class="slide-num">05</div>
+        </div>
+        <div class="two-col">
+          <div>
+            <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.8rem">
+              <div class="koota-badge" style="width:50px;height:50px">
+                <div class="koota-badge-num" style="font-size:1rem">II</div>
+                <div class="koota-badge-pts">2 pts</div>
+              </div>
+              <div>
+                <h3 style="font-family:'Playfair Display',serif;color:var(--cream);font-size:1rem">వశ్య — <em
+                    style="color:var(--saffron)">वश्य</em> (వశీకరణ)</h3>
+              </div>
+            </div>
+            <p class="para">దాంపత్యంలో ఎవరు ఎవరిని <strong>ప్రభావితం</strong> చేస్తారో ఇది సూచిస్తుంది. రాశులు 5 రకాల
+              జంతు వర్గాలుగా విభజించబడ్డాయి. వాటి మధ్య సంబంధం (భక్షక-భక్ష్య) స్కోరుని నిర్ణయిస్తుంది.</p>
+            <table class="data-table" style="margin-bottom:0.7rem">
+              <thead>
+                <tr>
+                  <th>వర్గం</th>
+                  <th>రాశులు</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-em">ద్విపాద (మానవ)</td>
+                  <td>మిథున, కన్య, తుల, కుంభ, ½ధనుస్సు</td>
+                </tr>
+                <tr>
+                  <td class="cell-em">చతుష్పాద (జంతు)</td>
+                  <td>మేష, వృషభ, ½ధనుస్సు, మకర</td>
+                </tr>
+                <tr>
+                  <td class="cell-em">జలచర</td>
+                  <td>కర్కాటక, మీన, ½మకర</td>
+                </tr>
+                <tr>
+                  <td class="cell-em">వనచర (సింహం)</td>
+                  <td>సింహ</td>
+                </tr>
+                <tr>
+                  <td class="cell-em">కీటక (తేలు)</td>
+                  <td>వృశ్చిక</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="highlight-box">
+              <p><strong>2 pts</strong> — పరస్పర వశ్య &nbsp;|&nbsp; <strong>1 pt</strong> — ఏకపక్ష &nbsp;|&nbsp;
+                <strong>½ pt</strong> — శత్రు వశ్య &nbsp;|&nbsp; <strong>0</strong> — సంబంధం లేదు
+              </p>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.8rem">
+              <div class="koota-badge"
+                style="width:50px;height:50px;background:linear-gradient(135deg,#c45b8a,#6b1a4a)">
+                <div class="koota-badge-num" style="font-size:1rem">III</div>
+                <div class="koota-badge-pts">3 pts</div>
+              </div>
+              <div>
+                <h3 style="font-family:'Playfair Display',serif;color:var(--cream);font-size:1rem">తారా — <em
+                    style="color:#c45b8a">तारा</em> (నక్షత్ర బలం)</h3>
+              </div>
+            </div>
+            <p class="para">ఒకరి నక్షత్రం నుండి మరొకరి నక్షత్రం వరకు లెక్కించి, 9 చే భాగించగా వచ్చే శేషం తారా బలన్ని
+              నిర్ణయిస్తుంది. ఇద్దరి పాయింట్ల సగటు తుది స్కోరు.</p>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>తారా పేరు</th>
+                  <th>అర్థం</th>
+                  <th>Pts</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>జన్మ</td>
+                  <td class="cell-mid">జన్మ</td>
+                  <td>1.5</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>సంపత్</td>
+                  <td class="cell-good">సంపద</td>
+                  <td>1.5</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>విపత్</td>
+                  <td class="cell-bad">ఆపద</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>క్షేమ</td>
+                  <td class="cell-good">క్షేమ</td>
+                  <td>1.5</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>ప్రత్యక్</td>
+                  <td class="cell-bad">అవరోధాలు</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <td>6</td>
+                  <td>సాధన</td>
+                  <td class="cell-good">సాధన</td>
+                  <td>1.5</td>
+                </tr>
+                <tr>
+                  <td>7</td>
+                  <td>Naidhana</td>
+                  <td class="cell-bad">Death-like</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <td>8</td>
+                  <td>Mitra</td>
+                  <td class="cell-good">Friend</td>
+                  <td>1.5</td>
+                </tr>
+                <tr>
+                  <td>9</td>
+                  <td>Param Mitra</td>
+                  <td class="cell-good">Best Friend</td>
+                  <td>1.5</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="highlight-box" style="margin-top:0.7rem">
+              <p><strong style="color:var(--gold)">Formula:</strong> Count groom's star → bride's star, divide by 9, get
+                Tara. Repeat from bride → groom. Average both Tara scores.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 6: YONI KOOTA -->
+      <div class="slide s-std" id="slide-5">
+        <div class="bg-pat"></div>
+        <div class="koota-header">
+          <div class="koota-badge" style="background:linear-gradient(135deg,#1a6b6b,#0a3a3a)">
+            <div class="koota-badge-num">IV</div>
+            <div class="koota-badge-pts">4 Points</div>
+          </div>
+          <div class="koota-title-block">
+            <h2>యోని కూట — <em>योनि</em></h2>
+            <p>శారీరక &amp; లైంగిక పొంతన</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div>
+            <p class="para">ప్రతి నక్షత్రానికి ఒక <strong>జంతువు (యోని)</strong> ఉంటుంది. వాటి మధ్య సహజ సంబంధం (శత్రు,
+              మిత్ర, సమ) ఆధారంగా స్కోరు ఉంటుంది.</p>
+            <div class="highlight-box">
+              <p>
+                <span class="cell-good">4 pts</span> — ఒకే జంతువు (పురుష+స్త్రీ)<br />
+                <span class="cell-mid">3 pts</span> — మిత్ర జంతువులు<br />
+                <span class="cell-mid">2 pts</span> — సమ (Neutral)<br />
+                <span class="cell-bad">1 pt</span> — శత్రు జంతువులు<br />
+                <span class="cell-bad">0 pts</span> — బద్ద శత్రు / ఒకే జంతువు (స్త్రీ+స్త్రీ లేదా పు+పు)
+              </p>
+            </div>
+            <!-- SVG of animal Yoni pairs -->
+            <svg width="100%" viewBox="0 0 300 160" style="max-height:140px;margin-top:0.5rem">
+              <g font-family="Raleway" font-size="9">
+                <!-- Friendly: Horse + ... -->
+                <rect x="5" y="5" width="88" height="46" rx="4" fill="rgba(109,191,109,0.1)"
+                  stroke="rgba(109,191,109,0.3)" stroke-width="1" />
+                <text x="49" y="20" text-anchor="middle" fill="#6dbf6d" font-size="8" font-weight="700">మిత్ర
+                  జంటలు</text>
+                <text x="49" y="34" text-anchor="middle" fill="rgba(253,246,227,0.6)" font-size="7.5">గుర్రం ↔
+                  లేడి</text>
+                <text x="49" y="46" text-anchor="middle" fill="rgba(253,246,227,0.6)" font-size="7.5">ఆవు ↔ ఏనుగు</text>
+                <!-- Enemy -->
+                <rect x="100" y="5" width="88" height="46" rx="4" fill="rgba(224,96,96,0.1)"
+                  stroke="rgba(224,96,96,0.3)" stroke-width="1" />
+                <text x="144" y="20" text-anchor="middle" fill="#e06060" font-size="8" font-weight="700">శత్రు
+                  జంటలు</text>
+                <text x="144" y="34" text-anchor="middle" fill="rgba(253,246,227,0.6)" font-size="7.5">కుక్క ↔
+                  కుందేలు</text>
+                <text x="144" y="46" text-anchor="middle" fill="rgba(253,246,227,0.6)" font-size="7.5">పిల్లి ↔
+                  ఎలుక</text>
+                <!-- Best -->
+                <rect x="195" y="5" width="98" height="46" rx="4" fill="rgba(212,160,23,0.1)"
+                  stroke="rgba(212,160,23,0.3)" stroke-width="1" />
+                <text x="244" y="20" text-anchor="middle" fill="#d4a017" font-size="8" font-weight="700">ఒకే యోని
+                  (4pts)</text>
+                <text x="244" y="34" text-anchor="middle" fill="rgba(253,246,227,0.6)" font-size="7.5">♂ గుర్రం + ♀
+                  గుర్రం</text>
+                <text x="244" y="46" text-anchor="middle" fill="rgba(253,246,227,0.6)" font-size="7.5">♂ సింహం + ♀
+                  సింహం</text>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <p
+              style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;position:relative;z-index:1">
+              14 యోని జంతువులు</p>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>జంతువు (యోని)</th>
+                  <th>వరుని నక్షత్రం</th>
+                  <th>వధువు నక్షత్రం</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-em">గుర్రం</td>
+                  <td>అశ్విని</td>
+                  <td>శతభిష</td>
+                </tr>
+                <tr>
+                  <td class="cell-em">ఏనుగు</td>
+                  <td>భరణి</td>
+                  <td>రేవతి</td>
+                </tr>
+                <tr>
+                  <td class="cell-em">మేక/గొర్రె</td>
+                  <td>పుష్యమి</td>
+                  <td>కృత్తిక</td>
+                </tr>
+                <tr>
+                  <td class="cell-em">పాము</td>
+                  <td>రోహిణి</td>
+                  <td>మృగశిర</td>
+                </tr>
+                <tr>
+                  <td class="cell-em">కుక్క</td>
+                  <td>మూల</td>
+                  <td>ఆర్ద్ర</td>
+                </tr>
+                <tr>
+                  <td class="cell-em">పిల్లి</td>
+                  <td>ఆశ్లేష</td>
+                  <td>పునర్వసు</td>
+                </tr>
+                <tr>
+                  <td class="cell-em">ఎలుక</td>
+                  <td>మఖ</td>
+                  <td>పుబ్బ</td>
+                </tr>
+                <tr>
+                  <td class="cell-em">ఆవు</td>
+                  <td>ఉత్తర</td>
+                  <td>ఉత్తరాభాద్ర</td>
+                </tr>
+                <tr>
+                  <td class="cell-em">గేదె</td>
+                  <td>స్వాతి</td>
+                  <td>హస్త</td>
+                </tr>
+                <tr>
+                  <td class="cell-em">పులి</td>
+                  <td>విశాఖ</td>
+                  <td>చిత్త</td>
+                </tr>
+                <tr>
+                  <td class="cell-em">కుందేలు/లేడి</td>
+                  <td>అనూరాధ</td>
+                  <td>జ్యేష్ఠ</td>
+                </tr>
+                <tr>
+                  <td class="cell-em">కోతి</td>
+                  <td>పూర్వాషాఢ</td>
+                  <td>శ్రవణం</td>
+                </tr>
+                <tr>
+                  <td class="cell-em">ముంగిస</td>
+                  <td>ఉత్తరాషాఢ</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td class="cell-em">సింహం</td>
+                  <td>ధనిష్ఠ</td>
+                  <td>పూర్వాభాద్ర</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <tr>
+          <td class="cell-em">Rat</td>
+          <td>Magha</td>
+          <td>Purva Phalguni</td>
+        </tr>
+        <tr>
+          <td class="cell-em">Cow</td>
+          <td>Uttara Phalguni</td>
+          <td>Uttara Bhadra</td>
+        </tr>
+        <tr>
+          <td class="cell-em">Buffalo</td>
+          <td>Swati</td>
+          <td>Hasta</td>
+        </tr>
+        <tr>
+          <td class="cell-em">Tiger</td>
+          <td>Vishakha</td>
+          <td>Chitra</td>
+        </tr>
+        <tr>
+          <td class="cell-em">Hare/Deer</td>
+          <td>Anuradha</td>
+          <td>Jyeshtha</td>
+        </tr>
+        <tr>
+          <td class="cell-em">Monkey</td>
+          <td>Purvashadha</td>
+          <td>Shravana</td>
+        </tr>
+        <tr>
+          <td class="cell-em">Mongoose</td>
+          <td>Uttarashadha</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="cell-em">Lion</td>
+          <td>Dhanishtha</td>
+          <td>Purva Bhadra</td>
+        </tr>
+        </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: GRAHA MAITRI & GANA -->
+  <div class="slide s-std" id="slide-6">
+    <div class="bg-pat"></div>
+    <div class="slide-header" style="margin-bottom:1.2rem">
+      <div class="title-bar"></div>
+      <h1 class="slide-title">గ్రహ మైత్రి <em>&amp;</em> గణ కూట</h1>
+      <div class="slide-num">07</div>
+    </div>
+    <div class="two-col">
+      <div>
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.8rem">
+          <div class="koota-badge" style="width:50px;height:50px;background:linear-gradient(135deg,#6b3a1a,#3a1a0a)">
+            <div class="koota-badge-num" style="font-size:1rem">V</div>
+            <div class="koota-badge-pts">5 pts</div>
+          </div>
+          <h3 style="font-family:'Playfair Display',serif;color:var(--cream);font-size:1rem">గ్రహ మైత్రి — <em
+              style="color:#e8a060">ग्रह मैत्री</em></h3>
+        </div>
+        <p class="para">రాశి అధిపతుల మధ్య స్నేహాన్ని పరీక్షిస్తుంది. ఇది <strong>మానసిక మరియు బౌద్ధిక పొంతనను</strong>
+          సూచిస్తుంది.</p>
+        <table class="data-table" style="margin:0.8rem 0">
+          <thead>
+            <tr>
+              <th>గ్రహ సంబంధం</th>
+              <th>పాయింట్లు</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>పరస్పర మిత్రులు</td>
+              <td class="cell-good">5</td>
+            </tr>
+            <tr>
+              <td>ఒకరు మిత్ర, ఒకరు సమ</td>
+              <td class="cell-mid">4</td>
+            </tr>
+            <tr>
+              <td>ఇద్దరూ సమ</td>
+              <td class="cell-mid">3</td>
+            </tr>
+            <tr>
+              <td>ఒకరు మిత్ర, ఒకరు శత్రు</td>
+              <td class="cell-mid">1</td>
+            </tr>
+            <tr>
+              <td>ఒకరు సమ, ఒకరు శత్రు</td>
+              <td class="cell-bad">0.5</td>
+            </tr>
+            <tr>
+              <td>ఇద్దరూ శత్రువులు</td>
+              <td class="cell-bad">0</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="highlight-box" style="font-size:0.78rem">
+          <p><strong>రాశి అధిపతులు:</strong> సూర్యుడు→సింహ | చంద్రుడు→కర్కాటక | కుజుడు→మేష,వృశ్చిక | బుధుడు→మిథున,కన్య |
+            గురుడు→ధనుస్సు,మీన | శుక్రుడు→వృషభ,తుల | శని→మకర,కుంభ</p>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.8rem">
+          <div class="koota-badge" style="width:50px;height:50px;background:linear-gradient(135deg,#3a1a6b,#1a0a3a)">
+            <div class="koota-badge-num" style="font-size:1rem">VI</div>
+            <div class="koota-badge-pts">6 pts</div>
+          </div>
+          <h3 style="font-family:'Playfair Display',serif;color:var(--cream);font-size:1rem">గణ కూట — <em
+              style="color:#9b7de8">गण</em> (స్వభావం)</h3>
+        </div>
+        <p class="para">నక్షత్రాలను <strong>3 గణాలుగా</strong> విభజిస్తారు. ఒకే గణం అయితే ఉత్తమం. గణ భేదం ఉంటే స్వభావంలో
+          తేడాలు రావచ్చు.</p>
+        <svg width="100%" viewBox="0 0 320 180" style="max-height:160px">
+          <g transform="translate(160,100)">
+            <polygon points="0,-80 70,40 -70,40" fill="rgba(212,160,23,0.05)" stroke="rgba(212,160,23,0.2)"
+              stroke-width="1" />
+            <circle cx="0" cy="-80" r="38" fill="rgba(212,160,23,0.13)" stroke="#d4a017" stroke-width="1.5" />
+            <text x="0" y="-84" text-anchor="middle" fill="#d4a017" font-family="Playfair Display" font-size="11"
+              font-weight="700">దేవ</text>
+            <text x="0" y="-72" text-anchor="middle" fill="rgba(253,246,227,0.45)" font-family="Raleway"
+              font-size="7.5">దైవగుణం</text>
+            <circle cx="70" cy="40" r="38" fill="rgba(232,118,10,0.13)" stroke="#e8760a" stroke-width="1.5" />
+            <text x="70" y="37" text-anchor="middle" fill="#e8a060" font-family="Playfair Display" font-size="11"
+              font-weight="700">మనుష్య</text>
+            <text x="70" y="49" text-anchor="middle" fill="rgba(253,246,227,0.45)" font-family="Raleway"
+              font-size="7.5">మానవగుణం</text>
+            <circle cx="-70" cy="40" r="38" fill="rgba(139,26,26,0.18)" stroke="#8b1a1a" stroke-width="1.5" />
+            <text x="-70" y="37" text-anchor="middle" fill="#e06060" font-family="Playfair Display" font-size="11"
+              font-weight="700">రాక్షస</text>
+            <text x="-70" y="49" text-anchor="middle" fill="rgba(253,246,227,0.45)" font-family="Raleway"
+              font-size="7.5">ఉగ్రగుణం</text>
+          </g>
+        </svg>
+        <table class="data-table" style="font-size:0.72rem">
+          <thead>
+            <tr>
+              <th>వరుడు</th>
+              <th>వధువు</th>
+              <th>స్కోరు</th>
+              <th>గమనిక</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>దేవ</td>
+              <td>దేవ</td>
+              <td class="cell-good">6</td>
+              <td>ఉత్తమం</td>
+            </tr>
+            <tr>
+              <td>మనుష్య</td>
+              <td>మనుష్య</td>
+              <td class="cell-good">6</td>
+              <td>ఉత్తమం</td>
+            </tr>
+            <tr>
+              <td>రాక్షస</td>
+              <td>రాక్షస</td>
+              <td class="cell-good">6</td>
+              <td>ఉత్తమం</td>
+            </tr>
+            <tr>
+              <td>దేవ / మనుష్య</td>
+              <td>మనుష్య / దేవ</td>
+              <td class="cell-mid">5</td>
+              <td>అనుకూలం</td>
+            </tr>
+            <tr>
+              <td>దేవ / మనుష్య</td>
+              <td>రాక్షస</td>
+              <td class="cell-bad">0</td>
+              <td>గణ దోషం</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <tr>
+      <td>Rakshasa</td>
+      <td>Rakshasa</td>
+      <td class="cell-good">6</td>
+      <td>Ideal</td>
+    </tr>
+    <tr>
+      <td>Deva / Manushya</td>
+      <td>Manushya / Deva</td>
+      <td class="cell-mid">5</td>
+      <td>Compatible</td>
+    </tr>
+    <tr>
+      <td>Deva or Manushya</td>
+      <td>Rakshasa</td>
+      <td class="cell-bad">0</td>
+      <td>Gana Dosha</td>
+    </tr>
+    </tbody>
+    </table>
+  </div>
+  </div>
+  </div>
+
+  <!-- SLIDE 8: BHAKOOT KOOTA -->
+  <div class="slide s-std" id="slide-7">
+    <div class="bg-pat"></div>
+    <div class="koota-header">
+      <div class="koota-badge" style="background:linear-gradient(135deg,#8b1a1a,#4a0a0a)">
+        <div class="koota-badge-num">VII</div>
+        <div class="koota-badge-pts">7 Points</div>
+      </div>
+      <div class="koota-title-block">
+        <h2>భకూట కూట — <em>भकूट</em></h2>
+        <p>ప్రేమ, సంపద &amp; సంతానం — 2వ ముఖ్యమైన కూట</p>
+      </div>
+    </div>
+    <div class="two-col">
+      <div>
+        <p class="para">రాశుల మధ్య <strong>దూరం (స్థానం)</strong> ఆధారంగా ఇది ఉంటుంది. కొన్ని స్థానాలు మంచివి కావు (భకూట
+          దోషం).</p>
+        <table class="data-table" style="margin:0.8rem 0">
+          <thead>
+            <tr>
+              <th>సంబంధం</th>
+              <th>ఫలితం</th>
+              <th>Pts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cell-em">1-1 (ఏక రాశి)</td>
+              <td class="cell-good">శుభం</td>
+              <td class="cell-good">7</td>
+            </tr>
+            <tr>
+              <td class="cell-em">2-12 (ద్విద్వాదశ)</td>
+              <td class="cell-bad">ధన నష్టం</td>
+              <td class="cell-bad">0</td>
+            </tr>
+            <tr>
+              <td class="cell-em">3-11 (త్రిఏకాదశ)</td>
+              <td class="cell-good">లాభం &amp; అదృష్టం</td>
+              <td class="cell-good">7</td>
+            </tr>
+            <tr>
+              <td class="cell-em">4-10 (చతురస్ర)</td>
+              <td class="cell-bad">కష్టం &amp; కలహాలు</td>
+              <td class="cell-bad">0</td>
+            </tr>
+            <tr>
+              <td class="cell-em">5-9 (నవపంచమ)</td>
+              <td class="cell-bad">సంతాన దోషం</td>
+              <td class="cell-bad">0</td>
+            </tr>
+            <tr>
+              <td class="cell-em">6-8 (షష్టాష్టక)</td>
+              <td class="cell-bad">ఆరోగ్య గండం</td>
+              <td class="cell-bad">0</td>
+            </tr>
+            <tr>
+              <td class="cell-em">7-7 (సమసప్తక)</td>
+              <td class="cell-good">ఉత్తమ దాంపత్యం</td>
+              <td class="cell-good">7</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="highlight-box" style="border-left-color:#e06060">
+          <p><strong style="color:#e06060">భకూట దోష పరిహారం:</strong> రాశి అధిపతులు మిత్రులైతే లేదా నాడి దోషం లేకపోతే
+            ఇది పరిహరించబడుతుంది.</p>
+        </div>
+      </div>
+      <div>
+        <svg width="100%" viewBox="0 0 300 300" style="max-height:260px">
+          <g transform="translate(150,150)">
+            <circle r="120" fill="none" stroke="rgba(212,160,23,0.15)" stroke-width="1" />
+            <circle r="80" fill="none" stroke="rgba(139,26,26,0.25)" stroke-width="1" />
+            <circle r="18" fill="rgba(139,26,26,0.5)" />
+            <text x="0" y="5" text-anchor="middle" fill="var(--gold)" font-size="9" font-family="Raleway"
+              font-weight="700">భకూట</text>
+            <!-- 12 sign dividers -->
+            <line x1="0" y1="-120" x2="0" y2="-80" stroke="rgba(212,160,23,0.2)" stroke-width="1" />
+            <line x1="0" y1="-120" x2="0" y2="-80" stroke="rgba(212,160,23,0.2)" stroke-width="1"
+              transform="rotate(30)" />
+            <line x1="0" y1="-120" x2="0" y2="-80" stroke="rgba(212,160,23,0.2)" stroke-width="1"
+              transform="rotate(60)" />
+            <line x1="0" y1="-120" x2="0" y2="-80" stroke="rgba(212,160,23,0.2)" stroke-width="1"
+              transform="rotate(90)" />
+            <line x1="0" y1="-120" x2="0" y2="-80" stroke="rgba(212,160,23,0.2)" stroke-width="1"
+              transform="rotate(120)" />
+            <line x1="0" y1="-120" x2="0" y2="-80" stroke="rgba(212,160,23,0.2)" stroke-width="1"
+              transform="rotate(150)" />
+            <line x1="0" y1="-120" x2="0" y2="-80" stroke="rgba(212,160,23,0.2)" stroke-width="1"
+              transform="rotate(180)" />
+            <line x1="0" y1="-120" x2="0" y2="-80" stroke="rgba(212,160,23,0.2)" stroke-width="1"
+              transform="rotate(210)" />
+            <line x1="0" y1="-120" x2="0" y2="-80" stroke="rgba(212,160,23,0.2)" stroke-width="1"
+              transform="rotate(240)" />
+            <line x1="0" y1="-120" x2="0" y2="-80" stroke="rgba(212,160,23,0.2)" stroke-width="1"
+              transform="rotate(270)" />
+            <line x1="0" y1="-120" x2="0" y2="-80" stroke="rgba(212,160,23,0.2)" stroke-width="1"
+              transform="rotate(300)" />
+            <line x1="0" y1="-120" x2="0" y2="-80" stroke="rgba(212,160,23,0.2)" stroke-width="1"
+              transform="rotate(330)" />
+            <!-- Sign labels -->
+            <text x="0" y="-98" text-anchor="middle" fill="rgba(253,246,227,0.5)" font-size="7.5">మేష</text>
+            <text x="49" y="-83" text-anchor="middle" fill="rgba(253,246,227,0.5)" font-size="7.5">వృష</text>
+            <text x="85" y="-49" text-anchor="middle" fill="rgba(253,246,227,0.5)" font-size="7.5">మిథు</text>
+            <text x="98" y="0" text-anchor="middle" fill="rgba(253,246,227,0.5)" font-size="7.5">కర్కా</text>
+            <text x="85" y="49" text-anchor="middle" fill="rgba(253,246,227,0.5)" font-size="7.5">సింహ</text>
+            <text x="49" y="88" text-anchor="middle" fill="rgba(253,246,227,0.5)" font-size="7.5">కన్య</text>
+            <text x="0" y="103" text-anchor="middle" fill="rgba(253,246,227,0.5)" font-size="7.5">తుల</text>
+            <text x="-49" y="88" text-anchor="middle" fill="rgba(253,246,227,0.5)" font-size="7.5">వృశ్చి</text>
+            <text x="-85" y="49" text-anchor="middle" fill="rgba(253,246,227,0.5)" font-size="7.5">ధను</text>
+            <text x="-98" y="0" text-anchor="middle" fill="rgba(253,246,227,0.5)" font-size="7.5">మకర</text>
+            <text x="-85" y="-49" text-anchor="middle" fill="rgba(253,246,227,0.5)" font-size="7.5">కుంభ</text>
+            <text x="-49" y="-83" text-anchor="middle" fill="rgba(253,246,227,0.5)" font-size="7.5">మీన</text>
+            <!-- Example: Aries-Scorpio (6-8 dosha) -->
+            <circle cx="0" cy="-80" r="7" fill="#e8760a" opacity="0.85" />
+            <text x="0" y="-77" text-anchor="middle" fill="white" font-size="6" font-weight="700">G</text>
+            <circle cx="-49" cy="70" r="7" fill="#8b1a1a" opacity="0.85" />
+            <text x="-49" y="73" text-anchor="middle" fill="white" font-size="6" font-weight="700">B</text>
+            <line x1="0" y1="-73" x2="-44" y2="64" stroke="#e06060" stroke-width="1.5" stroke-dasharray="4,3"
+              opacity="0.7" />
+            <text x="-28" y="-8" text-anchor="middle" fill="#e06060" font-size="9" font-family="Raleway"
+              font-weight="700">6-8 దోషం</text>
+            <text x="-28" y="4" text-anchor="middle" fill="rgba(224,96,96,0.5)" font-size="7"
+              font-family="Raleway">మేషం→వృశ్చికం</text>
+          </g>
+        </svg>
+        <div class="info-card" style="margin-top:0.5rem">
+          <h4>ఎలా లెక్కించాలి</h4>
+          <p>ఒకరి రాశి నుండి మరొకరి రాశి వరకు లెక్కించాలి. ఉదాహరణకు 6వ మరియు 8వ స్థానాలు అయితే షష్టాష్టక దోషం (6-8)
+            అవుతుంది.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: NADI KOOTA -->
+  <div class="slide s-std" id="slide-8">
+    <div class="bg-pat"></div>
+    <div class="koota-header">
+      <div class="koota-badge" style="background:linear-gradient(135deg,#1a4a6b,#0a2030)">
+        <div class="koota-badge-num">VIII</div>
+        <div class="koota-badge-pts">8 Points</div>
+      </div>
+      <div class="koota-title-block">
+        <h2>నాడి కూట — <em>नाड़ी</em></h2>
+        <p>ఆరోగ్యం, వంశం &amp; సంతానం — అత్యంత ముఖ్యమైన కూట</p>
+      </div>
+    </div>
+    <div class="two-col">
+      <div>
+        <p class="para">నాడికి అత్యధిక పాయింట్లు (<strong>8</strong>) ఉన్నాయి. ఇది ఆయుర్వేదం ప్రకారం వాత, పిత్త, కఫ
+          దోషాలను సూచిస్తుంది. ఇది <strong>ఆరోగ్యం మరియు జన్యు పొంతనకు</strong> సంబంధించినది.</p>
+        <div class="highlight-box" style="border-left-color:#e06060">
+          <p><strong style="color:#e06060">⚠ నాడి దోషం:</strong> ఇద్దరిదీ ఒకే నాడి అయితే 0 పాయింట్లు. ఇది ఆరోగ్య మరియు
+            సంతాన సమస్యలకు దారితీయవచ్చు. అత్యంత ప్రమాదకరమైన దోషం.</p>
+        </div>
+        <p class="para">స్కోరింగ్: వేరు వేరు నాడి అయితే <strong>8</strong>, ఒకే నాడి అయితే <strong>0</strong>. పాక్షిక
+          స్కోరు ఉండదు.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.6rem;margin-top:0.8rem">
+          <div
+            style="text-align:center;padding:0.8rem 0.5rem;background:rgba(232,118,10,0.1);border:1px solid rgba(232,118,10,0.3);border-radius:6px">
+            <div style="font-size:1.2rem;margin-bottom:0.2rem">🔥</div>
+            <div style="color:#e8a060;font-weight:700;font-size:0.82rem">ఆది నాడి</div>
+            <div style="color:var(--muted);font-size:0.65rem;margin-top:0.2rem">వాత</div>
+          </div>
+          <div
+            style="text-align:center;padding:0.8rem 0.5rem;background:rgba(212,160,23,0.1);border:1px solid rgba(212,160,23,0.3);border-radius:6px">
+            <div style="font-size:1.2rem;margin-bottom:0.2rem">☀️</div>
+            <div style="color:var(--gold);font-weight:700;font-size:0.82rem">మధ్య నాడి</div>
+            <div style="color:var(--muted);font-size:0.65rem;margin-top:0.2rem">పిత్త</div>
+          </div>
+          <div
+            style="text-align:center;padding:0.8rem 0.5rem;background:rgba(100,180,100,0.08);border:1px solid rgba(100,180,100,0.25);border-radius:6px">
+            <div style="font-size:1.2rem;margin-bottom:0.2rem">💧</div>
+            <div style="color:#8fd88f;font-weight:700;font-size:0.82rem">అంత్య నాడి</div>
+            <div style="color:var(--muted);font-size:0.65rem;margin-top:0.2rem">కఫ</div>
+          </div>
+        </div>
+        <div class="info-card" style="margin-top:0.8rem">
+          <h4>నాడి దోష పరిహారం</h4>
+          <p>పాద భేదం ఉంటే లేదా రాశి వేరైతే దోషం పరిహరించబడుతుంది.</p>
+        </div>
+      </div>
+      <div>
+        <p
+          style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem;position:relative;z-index:1">
+          27 నక్షత్రాల నాడి విభజన</p>
+        <div class="nakshatra-grid">
+          <div class="nak-cell adi"><span class="nak-num">1</span>అశ్విని</div>
+          <div class="nak-cell madhya"><span class="nak-num">2</span>భరణి</div>
+          <div class="nak-cell antya"><span class="nak-num">3</span>కృత్తిక</div>
+          <div class="nak-cell antya"><span class="nak-num">4</span>రోహిణి</div>
+          <div class="nak-cell madhya"><span class="nak-num">5</span>మృగశిర</div>
+          <div class="nak-cell adi"><span class="nak-num">6</span>ఆర్ద్ర</div>
+          <div class="nak-cell adi"><span class="nak-num">7</span>పునర్వసు</div>
+          <div class="nak-cell madhya"><span class="nak-num">8</span>పుష్యమి</div>
+          <div class="nak-cell antya"><span class="nak-num">9</span>ఆశ్లేష</div>
+          <div class="nak-cell antya"><span class="nak-num">10</span>మఖ</div>
+          <div class="nak-cell madhya"><span class="nak-num">11</span>పుబ్బ</div>
+          <div class="nak-cell adi"><span class="nak-num">12</span>ఉత్తర</div>
+          <div class="nak-cell adi"><span class="nak-num">13</span>హస్త</div>
+          <div class="nak-cell madhya"><span class="nak-num">14</span>చిత్త</div>
+          <div class="nak-cell antya"><span class="nak-num">15</span>స్వాతి</div>
+          <div class="nak-cell antya"><span class="nak-num">16</span>విశాఖ</div>
+          <div class="nak-cell madhya"><span class="nak-num">17</span>అనూరాధ</div>
+          <div class="nak-cell adi"><span class="nak-num">18</span>జ్యేష్ఠ</div>
+          <div class="nak-cell adi"><span class="nak-num">19</span>మూల</div>
+          <div class="nak-cell madhya"><span class="nak-num">20</span>పూర్వాషాఢ</div>
+          <div class="nak-cell antya"><span class="nak-num">21</span>ఉత్తరాషాఢ</div>
+          <div class="nak-cell antya"><span class="nak-num">22</span>శ్రవణం</div>
+          <div class="nak-cell madhya"><span class="nak-num">23</span>ధనిష్ఠ</div>
+          <div class="nak-cell adi"><span class="nak-num">24</span>శతభిష</div>
+          <div class="nak-cell adi"><span class="nak-num">25</span>పూర్వాభాద్ర</div>
+          <div class="nak-cell madhya"><span class="nak-num">26</span>ఉత్తరాభాద్ర</div>
+          <div class="nak-cell antya"><span class="nak-num">27</span>రేవతి</div>
+        </div>
+        <div style="display:flex;gap:1rem;margin-top:0.6rem;font-size:0.68rem;position:relative;z-index:1">
+          <span style="display:flex;align-items:center;gap:0.3rem"><span
+              style="width:9px;height:9px;border-radius:2px;background:rgba(232,118,10,0.3);display:inline-block"></span><span
+              style="color:#e8a060">ఆది (వాత)</span></span>
+          <span style="display:flex;align-items:center;gap:0.3rem"><span
+              style="width:9px;height:9px;border-radius:2px;background:rgba(212,160,23,0.3);display:inline-block"></span><span
+              style="color:var(--gold)">మధ్య (పిత్త)</span></span>
+          <span style="display:flex;align-items:center;gap:0.3rem"><span
+              style="width:9px;height:9px;border-radius:2px;background:rgba(100,180,100,0.2);display:inline-block"></span><span
+              style="color:#8fd88f">అంత్య (కఫ)</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: SCORING -->
+  <div class="slide s-std" id="slide-9">
+    <div class="bg-pat"></div>
+    <div class="slide-header">
+      <div class="title-bar"></div>
+      <h1 class="slide-title">స్కోరింగ్ &amp; <em>ఫలితాలు</em></h1>
+      <div class="slide-num">10</div>
+    </div>
+    <div class="two-col">
+      <div style="position:relative;z-index:1">
+        <p class="para">మొత్తం స్కోరు <strong>0 నుండి 36</strong> వరకు ఉంటుంది. పొందిన పాయింట్లను బట్టి ఫలితాలు ఈ విధంగా
+          ఉంటాయి.</p>
+        <div style="margin:1.2rem 0">
+          <div
+            style="width:100%;height:10px;background:rgba(255,255,255,0.07);border-radius:5px;overflow:hidden;margin-bottom:0.4rem">
+            <div
+              style="height:100%;width:100%;background:linear-gradient(90deg,#e06060,#e8b84b,#6dbf6d,#4ac9c9,#d4a017);border-radius:5px">
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.6rem;color:var(--muted)">
+            <span>0</span><span>9</span><span>18</span><span>27</span><span>36</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.55rem">
+          <div class="score-row">
+            <span class="score-range">0 – 17</span>
+            <div class="score-bar-mini" style="background:rgba(224,96,96,0.15)">
+              <div style="width:47%;height:100%;background:#e06060;border-radius:3px"></div>
+            </div>
+            <span style="font-size:0.72rem;color:#e06060;flex-shrink:0;min-width:120px">సిఫార్సు చేయబడలేదు</span>
+          </div>
+          <div class="score-row">
+            <span class="score-range">18 – 24</span>
+            <div class="score-bar-mini" style="background:rgba(232,184,75,0.15)">
+              <div style="width:67%;height:100%;background:#e8b84b;border-radius:3px"></div>
+            </div>
+            <span style="font-size:0.72rem;color:#e8b84b;flex-shrink:0;min-width:120px">సగటు పొంతన</span>
+          </div>
+          <div class="score-row">
+            <span class="score-range">24 – 27</span>
+            <div class="score-bar-mini" style="background:rgba(109,191,109,0.15)">
+              <div style="width:75%;height:100%;background:#6dbf6d;border-radius:3px"></div>
+            </div>
+            <span style="font-size:0.72rem;color:#6dbf6d;flex-shrink:0;min-width:120px">మంచి పొంతన</span>
+          </div>
+          <div class="score-row">
+            <span class="score-range">27 – 32</span>
+            <div class="score-bar-mini" style="background:rgba(74,201,201,0.15)">
+              <div style="width:89%;height:100%;background:#4ac9c9;border-radius:3px"></div>
+            </div>
+            <span style="font-size:0.72rem;color:#4ac9c9;flex-shrink:0;min-width:120px">చాలా మంచి పొంతన</span>
+          </div>
+          <div class="score-row">
+            <span class="score-range">32 – 36</span>
+            <div class="score-bar-mini" style="background:rgba(212,160,23,0.15)">
+              <div
+                style="width:100%;height:100%;background:linear-gradient(90deg,var(--saffron),var(--gold));border-radius:3px">
+              </div>
+            </div>
+            <span style="font-size:0.72rem;color:var(--gold);flex-shrink:0;min-width:120px">అత్యుత్తమ పొంతన</span>
+          </div>
+        </div>
+        <div class="highlight-box" style="margin-top:1.2rem">
+          <p><strong style="color:var(--gold)">36/36</strong> రావడం దాదాపు అసాధ్యం. <strong
+              style="color:var(--gold)">28–32</strong> మధ్య ఉంటే అద్భుతమైన జంటగా పరిగణించవచ్చు.</p>
+        </div>
+      </div>
+      <div style="position:relative;z-index:1">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--cream);margin-bottom:0.8rem">మూడు
+          ప్రధాన దోషాలు</h3>
+        <div style="display:flex;flex-direction:column;gap:0.7rem">
+          <div
+            style="padding:0.9rem;background:rgba(139,26,26,0.15);border:1px solid rgba(139,26,26,0.4);border-radius:6px">
+            <div style="font-weight:700;color:#e06060;font-size:0.85rem;margin-bottom:0.3rem">🔴 నాడి దోషం (0/8)</div>
+            <p style="font-size:0.75rem;color:rgba(253,246,227,0.65)">ఒకే నాడి. అత్యంత తీవ్రమైనది. ఆరోగ్య, సంతాన
+              సమస్యలు. వివాహానికి పనికిరాదు.</p>
+          </div>
+          <div
+            style="padding:0.9rem;background:rgba(100,26,26,0.15);border:1px solid rgba(100,26,26,0.4);border-radius:6px">
+            <div style="font-weight:700;color:#e08060;font-size:0.85rem;margin-bottom:0.3rem">🟠 భకూట దోషం (0/7)</div>
+            <p style="font-size:0.75rem;color:rgba(253,246,227,0.65)">2-12, 5-9 లేదా 6-8 స్థానాలు. ధన నష్టం, కలహాలు.
+              కొన్నిసార్లు పరిహారం ఉంటుంది.</p>
+          </div>
+          <div
+            style="padding:0.9rem;background:rgba(60,40,10,0.25);border:1px solid rgba(130,80,20,0.35);border-radius:6px">
+            <div style="font-weight:700;color:#e8b84b;font-size:0.85rem;margin-bottom:0.3rem">🟡 గణ దోషం (0/6)</div>
+            <p style="font-size:0.75rem;color:rgba(253,246,227,0.65)">రాక్షస - దేవ/మనుష్య కలయిక. స్వభావ భేదాలు. మొత్తం
+              స్కోరు బాగుంటే సరిపెట్టుకోవచ్చు.</p>
+          </div>
+          <div class="info-card">
+            <h4>గమనిక</h4>
+            <p>ఆధునిక విధానం ప్రకారం, మొత్తం స్కోరు 26 కంటే ఎక్కువ ఉండి, జాతక రీత్యా గ్రహ మైత్రి బాగుంటే దోషాలను పెద్దగా
+              పరిగణించనవసరం లేదు.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: WORKED EXAMPLE -->
+  <div class="slide s-std" id="slide-10">
+    <div class="bg-pat"></div>
+    <div class="slide-header">
+      <div class="title-bar"></div>
+      <h1 class="slide-title">Worked <em>Example</em> — Step by Step</h1>
+      <div class="slide-num">11</div>
+    </div>
+    <div class="two-col">
+      <div style="position:relative;z-index:1">
+        <div style="display:flex;gap:0.8rem;margin-bottom:1.2rem">
+          <div
+            style="flex:1;padding:0.9rem;background:rgba(232,118,10,0.1);border:1px solid rgba(232,118,10,0.3);border-radius:8px">
+            <div
+              style="font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--saffron);margin-bottom:0.4rem">
+              Groom — Arjun</div>
+            <div style="font-family:'Playfair Display',serif;color:var(--cream);font-size:1rem">Rohini Nakshatra
+            </div>
+            <div style="font-size:0.72rem;color:rgba(253,246,227,0.6);margin-top:0.2rem">Moon in Taurus · #4</div>
+            <div style="font-size:0.65rem;color:rgba(253,246,227,0.45);margin-top:0.2rem">Antya Nadi · Vaishya Varna
+            </div>
+          </div>
+          <div
+            style="flex:1;padding:0.9rem;background:rgba(196,91,138,0.1);border:1px solid rgba(196,91,138,0.3);border-radius:8px">
+            <div
+              style="font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#c45b8a;margin-bottom:0.4rem">
+              Bride — Priya</div>
+            <div style="font-family:'Playfair Display',serif;color:var(--cream);font-size:1rem">Hasta Nakshatra
+            </div>
+            <div style="font-size:0.72rem;color:rgba(253,246,227,0.6);margin-top:0.2rem">Moon in Virgo · #13</div>
+            <div style="font-size:0.65rem;color:rgba(253,246,227,0.45);margin-top:0.2rem">Adi Nadi · Vaishya Varna
+            </div>
+          </div>
+        </div>
+        <div class="calc-card">
+          <h4>📊 Koota Score Breakdown</h4>
+          <div class="calc-row"><span class="label">I. Varna — Both Vaishya (equal)</span><span class="pts">1 /
+              1</span></div>
+          <div class="calc-row"><span class="label">II. Vashya — Taurus(Chatushpad) vs Virgo(Dwipad) →
+              one-way</span><span class="pts">1 / 2</span></div>
+          <div class="calc-row"><span class="label">III. Tara — Rohini→Hasta = 10th nak (Tara 1, Sampat 1.5) ;
+              Hasta→Rohini = 19th (Tara 1, Janma 1.5). Avg = 1.5</span><span class="pts">1.5 / 3</span></div>
+          <div class="calc-row"><span class="label">IV. Yoni — Rohini=Serpent(F), Hasta=Buffalo(M) → Neutral
+              pair</span><span class="pts">2 / 4</span></div>
+          <div class="calc-row"><span class="label">V. Graha Maitri — Venus(Taurus) &amp; Mercury(Virgo) →
+              Neutral-Neutral</span><span class="pts">3 / 5</span></div>
+          <div class="calc-row"><span class="label">VI. Gana — Rohini=Manushya, Hasta=Deva → Compatible (but not
+              same)</span><span class="pts">5 / 6</span></div>
+          <div class="calc-row"><span class="label">VII. Bhakoot — Taurus(2) to Virgo(6): count=5 → 5th sign
+              relationship → Favorable (no dosha)</span><span class="pts">7 / 7</span></div>
+          <div class="calc-row"><span class="label">VIII. Nadi — Rohini=Antya, Hasta=Adi → Different Nadis ✓ No
+              Dosha</span><span class="pts cell-good">8 / 8</span></div>
+          <div class="calc-total">
+            <span>Total Guna Score</span>
+            <span class="total-pts">28.5 / 36</span>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative;z-index:1">
+        <div style="text-align:center;margin-bottom:1rem">
+          <svg width="220" height="130" viewBox="0 0 220 130">
+            <defs>
+              <linearGradient id="gGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e06060" />
+                <stop offset="50%" stop-color="#e8b84b" />
+                <stop offset="100%" stop-color="#4ac9c9" />
+              </linearGradient>
+            </defs>
+            <path d="M18 112 A92 92 0 0 1 202 112" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="14"
+              stroke-linecap="round" />
+            <path d="M18 112 A92 92 0 0 1 202 112" fill="none" stroke="url(#gGrad)" stroke-width="14"
+              stroke-linecap="round" stroke-dasharray="288" stroke-dashoffset="60" />
+            <!-- Needle at 79% -->
+            <line x1="110" y1="112" x2="47" y2="30" stroke="#e8760a" stroke-width="2" stroke-linecap="round" />
+            <circle cx="110" cy="112" r="6" fill="#e8760a" />
+            <text x="13" y="126" fill="#e06060" font-size="8" font-family="Raleway">0</text>
+            <text x="103" y="18" fill="rgba(253,246,227,0.35)" font-size="8" text-anchor="middle"
+              font-family="Raleway">18</text>
+            <text x="198" y="126" fill="#4ac9c9" font-size="8" text-anchor="end" font-family="Raleway">36</text>
+            <text x="110" y="99" text-anchor="middle" fill="var(--cream)" font-family="Playfair Display" font-size="23"
+              font-weight="700">28.5</text>
+            <text x="110" y="112" text-anchor="middle" fill="rgba(253,246,227,0.35)" font-family="Raleway"
+              font-size="8">out of 36</text>
+          </svg>
+        </div>
+        <div
+          style="padding:1rem;background:rgba(74,201,201,0.08);border:1px solid rgba(74,201,201,0.25);border-radius:8px;text-align:center;margin-bottom:0.8rem">
+          <div
+            style="font-family:'Playfair Display',serif;font-size:1.2rem;color:#4ac9c9;font-weight:700;margin-bottom:0.4rem">
+            ✦ Very Good Match ✦</div>
+          <p style="font-size:0.78rem;color:rgba(253,246,227,0.65)">Score 28.5/36 · No Nadi Dosha · No Bhakoot Dosha
+            ·
+            Full Bhakoot &amp; Nadi scores obtained</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem">
+          <div class="info-card" style="border-color:rgba(109,191,109,0.3)">
+            <h4 style="color:#6dbf6d">Strengths ✓</h4>
+            <p>Nadi (8/8), Bhakoot (7/7), Gana (5/6). No critical doshas present. Spiritually compatible.</p>
+          </div>
+          <div class="info-card" style="border-color:rgba(224,96,96,0.2)">
+            <h4 style="color:#e06060">To Note ⚠</h4>
+            <p>Partial Vashya (1/2) &amp; Yoni (2/4) — minor compatibility gaps manageable with understanding.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 12: SUMMARY -->
+  <div class="slide s-end" id="slide-11">
+    <div
+      style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%, rgba(139,26,26,0.18) 0%, transparent 60%)">
+    </div>
+    <div style="position:relative;z-index:1;max-width:780px;padding:2.5rem;text-align:center">
+      <div
+        style="font-size:0.65rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--saffron);margin-bottom:1.2rem">
+        Complete Summary</div>
+      <h2
+        style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4.5vw,3rem);color:var(--cream);font-weight:700;margin-bottom:1rem;line-height:1.1">
+        The Eight Pillars of <em style="color:var(--saffron)">Ashtakoota</em></h2>
+      <div class="gold-line"></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.7rem;margin:1.5rem 0">
+        <div
+          style="padding:0.8rem 0.5rem;background:rgba(212,160,23,0.06);border:1px solid var(--border);border-radius:6px">
+          <div style="font-size:1.6rem;font-family:'Playfair Display',serif;color:var(--saffron);font-weight:700">1
+          </div>
+          <div style="font-size:0.72rem;color:var(--gold);font-weight:700;margin:0.2rem 0">Varna</div>
+          <div style="font-size:0.6rem;color:var(--muted)">Spiritual level</div>
+        </div>
+        <div
+          style="padding:0.8rem 0.5rem;background:rgba(212,160,23,0.06);border:1px solid var(--border);border-radius:6px">
+          <div style="font-size:1.6rem;font-family:'Playfair Display',serif;color:var(--saffron);font-weight:700">2
+          </div>
+          <div style="font-size:0.72rem;color:var(--gold);font-weight:700;margin:0.2rem 0">Vashya</div>
+          <div style="font-size:0.6rem;color:var(--muted)">Control &amp; power</div>
+        </div>
+        <div
+          style="padding:0.8rem 0.5rem;background:rgba(212,160,23,0.06);border:1px solid var(--border);border-radius:6px">
+          <div style="font-size:1.6rem;font-family:'Playfair Display',serif;color:var(--saffron);font-weight:700">3
+          </div>
+          <div style="font-size:0.72rem;color:var(--gold);font-weight:700;margin:0.2rem 0">Tara</div>
+          <div style="font-size:0.6rem;color:var(--muted)">Star harmony</div>
+        </div>
+        <div
+          style="padding:0.8rem 0.5rem;background:rgba(212,160,23,0.06);border:1px solid var(--border);border-radius:6px">
+          <div style="font-size:1.6rem;font-family:'Playfair Display',serif;color:var(--saffron);font-weight:700">4
+          </div>
+          <div style="font-size:0.72rem;color:var(--gold);font-weight:700;margin:0.2rem 0">Yoni</div>
+          <div style="font-size:0.6rem;color:var(--muted)">Physical bond</div>
+        </div>
+        <div
+          style="padding:0.8rem 0.5rem;background:rgba(212,160,23,0.06);border:1px solid var(--border);border-radius:6px">
+          <div style="font-size:1.6rem;font-family:'Playfair Display',serif;color:var(--saffron);font-weight:700">5
+          </div>
+          <div style="font-size:0.72rem;color:var(--gold);font-weight:700;margin:0.2rem 0">Graha Maitri</div>
+          <div style="font-size:0.6rem;color:var(--muted)">Mental bond</div>
+        </div>
+        <div
+          style="padding:0.8rem 0.5rem;background:rgba(212,160,23,0.06);border:1px solid var(--border);border-radius:6px">
+          <div style="font-size:1.6rem;font-family:'Playfair Display',serif;color:var(--saffron);font-weight:700">6
+          </div>
+          <div style="font-size:0.72rem;color:var(--gold);font-weight:700;margin:0.2rem 0">Gana</div>
+          <div style="font-size:0.6rem;color:var(--muted)">Temperament</div>
+        </div>
+        <div
+          style="padding:0.8rem 0.5rem;background:rgba(139,26,26,0.14);border:1px solid rgba(139,26,26,0.4);border-radius:6px">
+          <div style="font-size:1.6rem;font-family:'Playfair Display',serif;color:#e06060;font-weight:700">7</div>
+          <div style="font-size:0.72rem;color:#e06060;font-weight:700;margin:0.2rem 0">Bhakoot</div>
+          <div style="font-size:0.6rem;color:var(--muted)">Wealth &amp; life</div>
+        </div>
+        <div
+          style="padding:0.8rem 0.5rem;background:rgba(26,74,107,0.18);border:1px solid rgba(26,74,107,0.5);border-radius:6px">
+          <div style="font-size:1.6rem;font-family:'Playfair Display',serif;color:#4ac9c9;font-weight:700">8</div>
+          <div style="font-size:0.72rem;color:#4ac9c9;font-weight:700;margin:0.2rem 0">Nadi</div>
+          <div style="font-size:0.6rem;color:var(--muted)">Health &amp; genes</div>
+        </div>
+      </div>
+      <p style="font-size:0.8rem;color:rgba(253,246,227,0.5);line-height:1.7;max-width:580px;margin:0 auto">
+        Ashtakoota
+        is a holistic multi-dimensional framework blending astronomy, Ayurveda, and social wisdom. Score ≥ 18 is the
+        minimum; ≥ 27 is excellent. Always evaluate Doshas contextually and alongside full horoscope analysis.</p>
+      <div
+        style="margin-top:1.5rem;display:flex;justify-content:center;gap:2.5rem;font-size:0.72rem;color:rgba(253,246,227,0.4)">
+        <span>36 Total Points</span><span style="color:var(--border)">|</span><span>27 Nakshatras</span><span
+          style="color:var(--border)">|</span><span>12 Moon Signs</span><span
+          style="color:var(--border)">|</span><span>3 Nadi Types</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>◀</button>
+    <div class="dot-nav" id="dots"></div>
+    <span class="slide-counter" id="counter">1 / 12</span>
+    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">▶</button>
+  </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    let current = 0;
+
+    const dotsEl = document.getElementById('dots');
+    slides.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => goTo(i);
+      dotsEl.appendChild(d);
+    });
+
+    function goTo(n) {
+      slides[current].classList.remove('active');
+      slides[current].classList.add('exit');
+      const old = current;
+      current = n;
+      setTimeout(() => slides[old].classList.remove('exit'), 500);
+      slides[current].classList.add('active');
+      updateNav();
+    }
+
+    function changeSlide(dir) {
+      const next = current + dir;
+      if (next < 0 || next >= total) return;
+      goTo(next);
+    }
+
+    function updateNav() {
+      document.getElementById('counter').textContent = (current + 1) + ' / ' + total;
+      document.getElementById('prevBtn').disabled = current === 0;
+      document.getElementById('nextBtn').disabled = current === total - 1;
+      document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+      document.getElementById('progress').style.width = ((current / (total - 1)) * 100) + '%';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+    });
+
+    updateNav();
+  </script>
+</body>
+
+</html>
